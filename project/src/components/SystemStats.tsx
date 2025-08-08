@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Activity, Database, Cpu, Trash2, RefreshCw } from 'lucide-react';
 import { Stats } from '../types';
+import { API_ENDPOINTS } from '../config';
 
 interface SystemStatsProps {
   onClear: () => void;
@@ -14,7 +15,7 @@ export default function SystemStats({ onClear }: SystemStatsProps) {
   const fetchStats = async () => {
     setIsLoading(true);
     try {
-      const response = await fetch('/api/stats');
+      const response = await fetch(API_ENDPOINTS.STATS);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -42,7 +43,7 @@ export default function SystemStats({ onClear }: SystemStatsProps) {
 
     setIsClearing(true);
     try {
-      const response = await fetch('/api/documents/clear', {
+      const response = await fetch(API_ENDPOINTS.CLEAR_DOCUMENTS, {
         method: 'DELETE',
       });
       

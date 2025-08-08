@@ -4,6 +4,7 @@ import DocumentUploader from './components/DocumentUploader';
 import QueryInterface from './components/QueryInterface';
 import SystemStats from './components/SystemStats';
 import { QueryResult } from './types';
+import { API_ENDPOINTS } from './config';
 
 function App() {
   const [refreshStats, setRefreshStats] = useState(0);
@@ -17,7 +18,7 @@ function App() {
   };
 
   const handleQuery = async (query: string): Promise<QueryResult> => {
-    const response = await fetch('/api/query', {
+    const response = await fetch(API_ENDPOINTS.QUERY, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

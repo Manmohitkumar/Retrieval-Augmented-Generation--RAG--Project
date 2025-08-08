@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Upload, FileText, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+import { API_ENDPOINTS } from '../config';
 
 interface DocumentUploaderProps {
   onUploadSuccess: () => void;
@@ -24,7 +25,7 @@ export default function DocumentUploader({ onUploadSuccess }: DocumentUploaderPr
     formData.append('file', file);
 
     try {
-      const response = await fetch('/api/upload', {
+      const response = await fetch(API_ENDPOINTS.UPLOAD, {
         method: 'POST',
         body: formData,
       });
@@ -55,7 +56,7 @@ export default function DocumentUploader({ onUploadSuccess }: DocumentUploaderPr
     setUploadStatus('idle');
 
     try {
-      const response = await fetch('/api/documents/add', {
+              const response = await fetch(API_ENDPOINTS.ADD_DOCUMENT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

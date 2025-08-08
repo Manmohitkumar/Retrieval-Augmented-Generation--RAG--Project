@@ -1,5 +1,5 @@
 // API Configuration
-export const API_BASE_URL = 'https://rag-backend-production-8080.up.railway.app';
+export const API_BASE_URL = 'https://rag-backend-production-72c7.up.railway.app';
 
 export const API_ENDPOINTS = {
   QUERY: `${API_BASE_URL}/api/query`,

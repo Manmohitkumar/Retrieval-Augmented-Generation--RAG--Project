@@ -20,7 +20,6 @@ const port = process.env.PORT || 3001;
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.static('dist'));
 
 // In-memory vector store
 class InMemoryVectorStore {
@@ -395,7 +394,10 @@ app.delete('/api/documents/clear', async (req, res) => {
   }
 });
 
-// Serve React app
+// Serve static files (React app)
+app.use(express.static('dist'));
+
+// Serve React app for all other routes
 app.get('*', (req, res) => {
   res.sendFile(join(__dirname, 'dist', 'index.html'));
 });
